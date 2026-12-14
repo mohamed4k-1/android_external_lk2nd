@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: BSD-3-Clause
+
+/dts-v1/;
+
+#include <skeleton64.dtsi>
+#include <lk2nd.dtsi>
+
+/ {
+	qcom,msm-id = <QCOM_ID_MSM8937 0>;
+	qcom,board-id = <0xb 0x2>, <0xb 0x4>;
+};
+
+&lk2nd {
+	model = "Lenovo K6 Note (karatep)";
+	compatible = "lenovo,karatep";
+
+	lk2nd,dtb-files = "msm8937-lenovo-karatep";
+	lk2nd,match-panel;
+
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		volup {
+			lk2nd,code = <KEY_VOLUMEUP>;
+			gpios = <&tlmm 91 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		};
+
+		voldown {
+			lk2nd,code = <KEY_VOLUMEDOWN>;
+			gpios = <&pmic_pon GPIO_PMIC_RESIN 0>;
+		};
+	};
+
+	panel {
+		compatible = "lenovo,karatep-panel", "lk2nd,panel";
+
+		qcom,mdss_dsi_hx8399c_tm_1080p_video {
+			compatible = "lenovo,karatep-hx8399c-tm";
+		};
+		qcom,mdss_dsi_hx8399c_yas_1080p_video {
+			compatible = "lenovo,karatep-hx8399c-yas";
+		};
+		qcom,mdss_dsi_ili7807d_djn_1080p_video {
+			compatible = "lenovo,karatep-ili7807d-djn";
+		};
+		qcom,mdss_dsi_nt35596_tm_1080p_video {
+			compatible = "lenovo,karatep-nt35596-tm";
+		};
+	};
+};
